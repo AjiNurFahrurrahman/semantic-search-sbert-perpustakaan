@@ -7,7 +7,6 @@ Repositori ini memuat *pipeline* ekstraksi dan audit kualitas korpus PDF, metada
 * **Repositori:** `https://github.com/AjiNurFahrurrahman/semantic-search-sbert-perpustakaan`
 * **Status Saat Ini:** **Tahap Bab III Selesai** (ekstraksi, pembersihan, audit korpus, dan pedoman penilaian relevansi). Tahap implementasi pencarian, pelabelan *golden dataset*, evaluasi, dan aplikasi web dikerjakan pada **Bab IV**.
 
-> **Catatan sebelum *push* pertama (hapus blok kutipan ini setelah dicek):** pastikan teks penanda `[VERIFIKASI]` pada tabel sumber kategori `keuangan` (`kemenkeu.go.id` vs `idx.co.id`) dan subfolder `doaj_tambahan/` pada `artikel_ilmiah` sudah disesuaikan dengan isi arsip asli serta dengan `bukti_korpus.csv`, `bukti_korpus.json`, dan `ringkasan_korpus.json`.
 
 ---
 
@@ -145,6 +144,3 @@ python scripts/02b_visualize_corpus_audit.py
 
 ---
 
-## 6. Lisensi
-
-Kode sumber, konfigurasi Docker, dan dokumentasi di repositori ini dilisensikan di bawah **MIT License**. Lisensi ini **tidak** berlaku untuk berkas PDF maupun teks konten asli milik masing-masing penerbit/portal sumber.
