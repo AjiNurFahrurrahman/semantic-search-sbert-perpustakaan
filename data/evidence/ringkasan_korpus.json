@@ -40,7 +40,7 @@
   "per_source": {
     "artikel_ilmiah": {
       "nama_zip": "artikel_ilmiah.zip",
-      "source_url": "garuda.kemdikbud.go.id; scholar.google.com",
+      "source_url": "garuda.kemdikbud.go.id; scholar.google.com; doaj.org; neliti.com",
       "mentah": 5828,
       "lolos": 5826,
       "gagal": 2,
@@ -61,7 +61,7 @@
     },
     "ebook": {
       "nama_zip": "ebook.zip",
-      "source_url": "buku.kemdikbud.go.id",
+      "source_url": "id.wikibooks.org",
       "mentah": 1534,
       "lolos": 840,
       "gagal": 694,
@@ -103,7 +103,7 @@
     },
     "keuangan": {
       "nama_zip": "Kemenkeu.zip",
-      "source_url": "idx.co.id (VERIFIKASI: cocokkan dengan isi Kemenkeu.zip!)",
+      "source_url": "kemenkeu.go.id; bi.go.id; bpk.go.id",
       "mentah": 450,
       "lolos": 420,
       "gagal": 30,

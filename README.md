@@ -1,16 +1,15 @@
 # Pengembangan Sistem *Semantic Search* Berbasis *Sentence-BERT* untuk Koleksi Perpustakaan Digital
 
-Repositori ini memuat *pipeline* ekstraksi dan audit kualitas korpus PDF, metadata bukti pengumpulan data (Bab III), konfigurasi Docker, serta nantinya kode indeks pencarian (*Sentence-BERT* + FAISS, *baseline* TF-IDF), skrip evaluasi, dan aplikasi web FastAPI untuk penelitian skripsi:
+Repositori ini memuat *pipeline* ekstraksi dan audit kualitas korpus PDF, metadata bukti pengumpulan data, konfigurasi Docker, serta pengembangan indeks pencarian (*Sentence-BERT* + FAISS, *baseline* TF-IDF), skrip evaluasi, dan aplikasi web FastAPI untuk penelitian:
 
 * **Penulis:** Aji Nur Fahrurrahman (`122203004`)
 * **Program Studi:** Teknik Informatika, Fakultas Ilmu Rekayasa, Universitas Paramadina (2026)
 * **Repositori:** `https://github.com/AjiNurFahrurrahman/semantic-search-sbert-perpustakaan`
-* **Status Saat Ini:** **Tahap Bab III Selesai** (ekstraksi, pembersihan, audit korpus, dan pedoman penilaian relevansi). Tahap implementasi pencarian, pelabelan *golden dataset*, evaluasi, dan aplikasi web.
-
+* **Status Saat Ini:** Tahap ekstraksi, pembersihan, audit kualitas korpus, dan penyusunan pedoman penilaian relevansi telah selesai. Implementasi pengindeksan, pelabelan *golden dataset*, evaluasi komparatif, dan aplikasi web merupakan tahap pengembangan berikutnya.
 
 ---
 
-## 1. Ringkasan Audit Korpus PDF
+## Ringkasan Audit Korpus PDF
 
 Seluruh **$12.297$** berkas PDF dari $5$ arsip kategori sumber diekstraksi dan diaudit secara otomatis menggunakan `scripts/extraksi_dan_cleaning.py` (audit tercatat: `2026-12-18 02:24:40`, durasi $29.466{,}04$ detik $\approx 8$ jam $11$ menit $6$ detik dengan $4$ *worker* paralel).
 
@@ -23,31 +22,31 @@ Seluruh **$12.297$** berkas PDF dari $5$ arsip kategori sumber diekstraksi dan d
 | Total kata bersih lolos | **$111.188.715$** kata (rata-rata $9.825{,}8$ kata/dokumen) |
 | Total karakter bersih lolos | **$701.697.906$** karakter |
 
-### 1.1 Sebaran per Kategori Sumber
+### Sebaran per Kategori Sumber
 
 | Kategori (`source`) | Portal Sumber (`source_url`) | Mentah | Lolos | Gagal | `%` Lolos | Total Halaman | Total Kata | Rentang `archive_date`\* |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Artikel Ilmiah** (`artikel_ilmiah`) | `garuda.kemdikbud.go.id; scholar.google.com` *(cek `doaj.org`)* | $5.828$ | $5.826$ | $2$ | $99{,}97\%$ | $63.795$ | $22.743.133$ | 11–18 Nov 2026 |
-| **E-Book** (`ebook`) | `buku.kemdikbud.go.id` | $1.534$ | $840$ | $694$ | $54{,}76\%$ | $3.721$ | $1.260.468$ | 15–18 Nov 2026 |
+| **Artikel Ilmiah** (`artikel_ilmiah`) | `garuda.kemdikbud.go.id; scholar.google.com; doaj.org; neliti.com` | $5.828$ | $5.826$ | $2$ | $99{,}97\%$ | $63.795$ | $22.743.133$ | 11–18 Nov 2026 |
+| **E-Book** (`ebook`) | `id.wikibooks.org` | $1.534$ | $840$ | $694$ | $54{,}76\%$ | $3.721$ | $1.260.468$ | 15–18 Nov 2026 |
 | **Kebijakan Publik** (`kebijakan_publik`) | `jdihn.go.id; peraturan.bpk.go.id; mkri.id` | $4.085$ | $3.861$ | $224$ | $94{,}52\%$ | $144.669$ | $47.523.475$ | 15–18 Nov 2026 |
-| **Laporan Keuangan** (`keuangan`) | `[VERIFIKASI: kemenkeu.go.id / idx.co.id]` | $450$ | $420$ | $30$ | $93{,}33\%$ | $72.089$ | $34.293.086$ | 19 Nov 2026 |
+| **Laporan Keuangan** (`keuangan`) | `kemenkeu.go.id; bi.go.id; bpk.go.id` | $450$ | $420$ | $30$ | $93{,}33\%$ | $72.089$ | $34.293.086$ | 19 Nov 2026 |
 | **Majalah & Koran** (`majalah_koran`) | `mediakom.kemkes.go.id; jendela.kemdikbud.go.id; archive.org` | $400$ | $369$ | $31$ | $92{,}25\%$ | $20.743$ | $5.368.553$ | 19 Nov 2026 |
 | **Total** | **5 Arsip ZIP** | **$12.297$** | **$11.316$** | **$981$** | **$92{,}02\%$** | **$305.017$** | **$111.188.715$** | **11–19 Nov 2026** |
 
 *\*Tanggal direkonstruksi secara otomatis dari metadata timestamp entri berkas di dalam masing-masing arsip ZIP (`ZipInfo.date_time`). URL portal dicantumkan pada tingkat kategori sumber.*
 
-### 1.2 Rincian Dokumen Gagal ($n = 981$)
+### Rincian Dokumen Gagal ($n = 981$)
 
 | Status Gagal | Jumlah | Persentase | Keterangan |
 | :--- | ---: | ---: | :--- |
-| `below_min_words` | $823$ | $83{,}89\%$ | Jumlah kata bersih $< 500$ kata (dominan pada `ebook`: $692$ berkas) |
+| `below_min_words` | $823$ | $83{,}89\%$ | Jumlah kata bersih $< 500$ kata (dominan pada `ebook`: $692$ berkas bagian/halaman pendek) |
 | `ocr_page_limit_exceeded` | $91$ | $9{,}28\%$ | Halaman *scan* yang memerlukan OCR melebihi batas $50$ halaman/dokumen |
 | `rusak_terkunci` | $26$ | $2{,}65\%$ | Berkas PDF rusak atau terkunci kata sandi |
 | `duplikat_file` | $26$ | $2{,}65\%$ | Duplikat biner lapis 1 (ukuran + `CRC32` $\rightarrow$ `MD5`) |
 | `duplikat_teks` | $11$ | $1{,}12\%$ | Duplikat teks bersih ternormalisasi lapis 2 (`MD5`) lintas kategori |
 | `empty_or_scanned` | $4$ | $0{,}41\%$ | Tidak ada teks yang berhasil diekstrak setelah *fallback* OCR |
 
-### 1.3 Distribusi Metode Ekstraksi *Cascade* pada Dokumen Lolos ($n = 11.316$)
+### Distribusi Metode Ekstraksi *Cascade* pada Dokumen Lolos ($n = 11.316$)
 
 | Metode Akhir (`extract_method`) | Jumlah | Persentase |
 | :--- | ---: | ---: |
@@ -61,19 +60,19 @@ Seluruh **$12.297$** berkas PDF dari $5$ arsip kategori sumber diekstraksi dan d
 
 ---
 
-## 2. Metodologi Ekstraksi & Kontrol Kualitas
+## Metodologi Ekstraksi & Kontrol Kualitas
 
 Untuk menjaga keseimbangan kecepatan komputasi, mutu teks, dan keterlacakan (*reproducibility*), proses ekstraksi menerapkan aturan bertingkat (*cascade*):
 
-1. **Deduplikasi Lapis 1 (Pra-Ekstraksi):** menyaring berkas duplikat identik memakai `(file_size, CRC32)` dan verifikasi `MD5` biner langsung dari header arsip ZIP.
-2. **Tingkat 1 — `pymupdf` (`fitz`):** ekstraksi *default* cepat untuk seluruh berkas PDF yang lolos cek rusak/terkunci.
-3. **Tingkat 2 — `pymupdf4llm` (Selektif):** hanya dipicu untuk kategori `artikel_ilmiah` ($\le 30$ halaman dengan teks digital) guna menjaga urutan baca multi-kolom. Simbol Markdown dibersihkan sebelum perhitungan panjang teks dan *chunking*; apabila panjang teks turun di bawah $70\%$ dibanding `pymupdf`, hasil otomatis kembali ke Tingkat 1.
-4. **Tingkat 3 — OCR Tesseract (`ind+eng`):** hanya dipicu pada halaman dengan karakter alfanumerik $< 80$ menggunakan citra *grayscale* $150$ DPI, batas waktu $25$ detik/halaman, dan batas maksimum $50$ halaman OCR per dokumen.
-5. **Penyaringan & Deduplikasi Lapis 2:** pemangkasan bagian daftar pustaka (khusus `artikel_ilmiah`), filter minimum $500$ kata bermakna, serta pengecekan `MD5` atas teks bersih lintas kategori.
+* **Deduplikasi Lapis 1 (Pra-Ekstraksi):** menyaring berkas duplikat identik memakai `(file_size, CRC32)` dan verifikasi `MD5` biner langsung dari header arsip ZIP.
+* **Tingkat 1 — `pymupdf` (`fitz`):** ekstraksi *default* cepat untuk seluruh berkas PDF yang lolos cek rusak/terkunci.
+* **Tingkat 2 — `pymupdf4llm` (Selektif):** hanya dipicu untuk kategori `artikel_ilmiah` ($\le 30$ halaman dengan teks digital) guna menjaga urutan baca multi-kolom. Simbol Markdown dibersihkan sebelum perhitungan panjang teks dan *chunking*; apabila panjang teks turun di bawah $70\%$ dibanding `pymupdf`, hasil otomatis kembali ke Tingkat 1.
+* **Tingkat 3 — OCR Tesseract (`ind+eng`):** hanya dipicu pada halaman dengan karakter alfanumerik $< 80$ menggunakan citra *grayscale* $150$ DPI, batas waktu $25$ detik/halaman, dan batas maksimum $50$ halaman OCR per dokumen.
+* **Penyaringan & Deduplikasi Lapis 2:** pemangkasan bagian daftar pustaka (khusus `artikel_ilmiah`), filter minimum $500$ kata bermakna, serta pengecekan `MD5` atas teks bersih lintas kategori.
 
 ---
 
-## 3. Gambaran Arsitektur & Rencana 
+## Arsitektur Sistem Pencarian & Rencana Evaluasi
 
 * **Model Embedding:** `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` ($384$ dimensi, *mean pooling*, maks. $128$ token).
 * ***Chunking* & Indeks Vektor:** *fixed-size chunking* maks. $100$ token (*overlap* $20$ token), normalisasi L2 ($\Vert v \Vert = 1$), indeks eksak **FAISS `IndexFlatIP`**, dan pemetaan metadata pada **MongoDB** (`documents`, `chunks`).
@@ -83,7 +82,7 @@ Untuk menjaga keseimbangan kecepatan komputasi, mutu teks, dan keterlacakan (*re
 
 ---
 
-## 4. Struktur Repositori & Kebijakan Hak Cipta
+## Struktur Repositori & Kebijakan Hak Cipta
 
 ```text
 semantic-search-sbert-perpustakaan/
@@ -98,10 +97,12 @@ semantic-search-sbert-perpustakaan/
 │       └── pedoman_penilaian_relevansi.md    # Rubrik biner (1 vs 0) untuk 2 penilai
 ├── scripts/
 │   ├── extraksi_dan_cleaning.py              # Pipeline ekstraksi paralel & audit korpus
-│   └── 02b_visualize_corpus_audit.py         # Generator grafik audit 300 DPI (Matplotlib)
+│   ├── 02b_visualize_corpus_audit.py         # Generator grafik audit 300 DPI (Matplotlib)
+│   ├── cek_sampel_audit.py                   # Diagnostik sampel & verifikasi sumber
+│   └── update_source_urls.py                 # Patch sinkronisasi source_url metadata
 ├── Dockerfile                                # Python 3.11 + Tesseract OCR (ind + eng)
 ├── docker-compose.yml                        # Service `extract` dan `visualize` (profile: viz)
-├── requirements-audit.txt                    # Dependensi khusus 
+├── requirements-audit.txt                    # Dependensi pipeline ekstraksi, OCR, & visualisasi
 ├── .dockerignore
 ├── .gitignore
 └── README.md
@@ -115,7 +116,7 @@ Folder `data/raw_zips/`, `data/pdfs_valid/` ($\approx 26{,}26$ GB), `data/docs_e
 
 ---
 
-## 5. Cara Menjalankan *Pipeline* Audit (Reproduksibilitas)
+## Cara Menjalankan *Pipeline* Audit
 
 Letakkan $5$ berkas arsip PDF sumber (`artikel_ilmiah.zip`, `ebook.zip`, `dokumen_pemerintahan.zip`, `Kemenkeu.zip`, `majalah_koran.zip`) di dalam `data/raw_zips/`, lalu jalankan dari *root folder* repositori.
 
@@ -144,3 +145,6 @@ python scripts/02b_visualize_corpus_audit.py
 
 ---
 
+## Lisensi
+
+Kode sumber, konfigurasi Docker, dan dokumentasi di repositori ini dilisensikan di bawah **MIT License**. Lisensi ini **tidak** berlaku untuk berkas PDF maupun teks konten asli milik masing-masing penerbit/portal sumber.

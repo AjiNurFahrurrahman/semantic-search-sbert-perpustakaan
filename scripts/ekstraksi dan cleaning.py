@@ -124,14 +124,14 @@ ZIP_CONFIG: List[Dict[str, Any]] = [
     {
         "zip_file": "artikel_ilmiah.zip",
         "source": "artikel_ilmiah",
-        "source_url": "garuda.kemdikbud.go.id; scholar.google.com",
+        "source_url": "garuda.kemdikbud.go.id; scholar.google.com; doaj.org; neliti.com",
         "use_pymupdf4llm": True,          # Rata-rata ~10 hal & banyak multi-kolom
         "trim_references": True,          # Pangkas Daftar Pustaka untuk cegah false positive
     },
     {
         "zip_file": "ebook.zip",
         "source": "ebook",
-        "source_url": "buku.kemdikbud.go.id",
+        "source_url": "id.wikibooks.org",
         "use_pymupdf4llm": False,
         "trim_references": False,
     },
@@ -145,7 +145,7 @@ ZIP_CONFIG: List[Dict[str, Any]] = [
     {
         "zip_file": "Kemenkeu.zip",
         "source": "keuangan",
-        "source_url": "idx.co.id (VERIFIKASI: cocokkan dengan isi Kemenkeu.zip!)",
+        "source_url": "kemenkeu.go.id; bi.go.id; bpk.go.id",
         "use_pymupdf4llm": False,         # Rata-rata ~185 hal -> terlalu berat jika llm penuh
         "trim_references": False,
     },

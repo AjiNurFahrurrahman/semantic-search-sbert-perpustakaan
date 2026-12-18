@@ -1,0 +1,10 @@
+# Dependensi khusus Tahap Bab III (ekstraksi paralel, OCR, & visualisasi)
+# Pustaka berat tahap Bab IV (torch, sentence-transformers, faiss-cpu, fastapi)
+# sengaja dipisah agar ukuran Docker image tetap ramping dan build cepat.
+
+pymupdf>=1.24.0
+pymupdf4llm>=0.0.17
+pytesseract>=0.3.10
+pillow>=10.0.0
+matplotlib>=3.8.0
+numpy>=1.26.0
