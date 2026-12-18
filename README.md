@@ -5,12 +5,12 @@ Repositori ini memuat *pipeline* ekstraksi dan audit kualitas korpus PDF, metada
 * **Penulis:** Aji Nur Fahrurrahman (`122203004`)
 * **Program Studi:** Teknik Informatika, Fakultas Ilmu Rekayasa, Universitas Paramadina (2026)
 * **Repositori:** `https://github.com/AjiNurFahrurrahman/semantic-search-sbert-perpustakaan`
-* **Status Saat Ini:** **Tahap Bab III Selesai** (ekstraksi, pembersihan, audit korpus, dan pedoman penilaian relevansi). Tahap implementasi pencarian, pelabelan *golden dataset*, evaluasi, dan aplikasi web dikerjakan pada **Bab IV**.
+* **Status Saat Ini:** **Tahap Bab III Selesai** (ekstraksi, pembersihan, audit korpus, dan pedoman penilaian relevansi). Tahap implementasi pencarian, pelabelan *golden dataset*, evaluasi, dan aplikasi web.
 
 
 ---
 
-## 1. Ringkasan Audit Korpus PDF (Bab III)
+## 1. Ringkasan Audit Korpus PDF
 
 Seluruh **$12.297$** berkas PDF dari $5$ arsip kategori sumber diekstraksi dan diaudit secara otomatis menggunakan `scripts/extraksi_dan_cleaning.py` (audit tercatat: `2026-12-18 02:24:40`, durasi $29.466{,}04$ detik $\approx 8$ jam $11$ menit $6$ detik dengan $4$ *worker* paralel).
 
@@ -73,7 +73,7 @@ Untuk menjaga keseimbangan kecepatan komputasi, mutu teks, dan keterlacakan (*re
 
 ---
 
-## 3. Gambaran Arsitektur & Rencana Tahap Bab IV
+## 3. Gambaran Arsitektur & Rencana 
 
 * **Model Embedding:** `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` ($384$ dimensi, *mean pooling*, maks. $128$ token).
 * ***Chunking* & Indeks Vektor:** *fixed-size chunking* maks. $100$ token (*overlap* $20$ token), normalisasi L2 ($\Vert v \Vert = 1$), indeks eksak **FAISS `IndexFlatIP`**, dan pemetaan metadata pada **MongoDB** (`documents`, `chunks`).
@@ -101,7 +101,7 @@ semantic-search-sbert-perpustakaan/
 │   └── 02b_visualize_corpus_audit.py         # Generator grafik audit 300 DPI (Matplotlib)
 ├── Dockerfile                                # Python 3.11 + Tesseract OCR (ind + eng)
 ├── docker-compose.yml                        # Service `extract` dan `visualize` (profile: viz)
-├── requirements-audit.txt                    # Dependensi khusus tahap Bab III
+├── requirements-audit.txt                    # Dependensi khusus 
 ├── .dockerignore
 ├── .gitignore
 └── README.md
