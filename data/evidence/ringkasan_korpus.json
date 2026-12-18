@@ -1,0 +1,152 @@
+{
+  "waktu_audit": "2026-12-18 02:24:40",
+  "durasi_ekstraksi_detik": 29466.04,
+  "konfigurasi": {
+    "num_workers": 4,
+    "min_words": 500,
+    "min_page_alnum_chars": 80,
+    "pymupdf4llm_aktif": true,
+    "max_llm_pages": 30,
+    "ocr_aktif": true,
+    "ocr_lang": "ind+eng",
+    "ocr_dpi": 150,
+    "ocr_timeout_sec": 25,
+    "max_ocr_pages_per_doc": 50,
+    "ocr_over_limit_action": "fail",
+    "save_valid_pdfs": true,
+    "save_extracted_text_files": true
+  },
+  "total_mentah": 12297,
+  "total_lolos": 11316,
+  "total_gagal": 981,
+  "total_halaman_lolos": 305017,
+  "total_kata_lolos": 111188715,
+  "total_karakter_lolos": 701697906,
+  "rincian_gagal": {
+    "below_min_words": 823,
+    "duplikat_teks": 11,
+    "rusak_terkunci": 26,
+    "ocr_page_limit_exceeded": 91,
+    "empty_or_scanned": 4,
+    "duplikat_file": 26
+  },
+  "rincian_metode_lolos": {
+    "pymupdf4llm": 5578,
+    "ocr_tesseract": 1528,
+    "pymupdf": 3369,
+    "pymupdf4llm+ocr_hybrid": 87,
+    "pymupdf+ocr_hybrid": 754
+  },
+  "per_source": {
+    "artikel_ilmiah": {
+      "nama_zip": "artikel_ilmiah.zip",
+      "source_url": "garuda.kemdikbud.go.id; scholar.google.com",
+      "mentah": 5828,
+      "lolos": 5826,
+      "gagal": 2,
+      "total_halaman_lolos": 63795,
+      "total_kata_lolos": 22743133,
+      "rincian_gagal": {
+        "below_min_words": 2
+      },
+      "rincian_metode_lolos": {
+        "pymupdf4llm": 5578,
+        "ocr_tesseract": 128,
+        "pymupdf": 27,
+        "pymupdf4llm+ocr_hybrid": 87,
+        "pymupdf+ocr_hybrid": 6
+      },
+      "min_archive_date": "2026-11-11 17:32:34",
+      "max_archive_date": "2026-11-18 17:52:30"
+    },
+    "ebook": {
+      "nama_zip": "ebook.zip",
+      "source_url": "buku.kemdikbud.go.id",
+      "mentah": 1534,
+      "lolos": 840,
+      "gagal": 694,
+      "total_halaman_lolos": 3721,
+      "total_kata_lolos": 1260468,
+      "rincian_gagal": {
+        "below_min_words": 692,
+        "duplikat_teks": 2
+      },
+      "rincian_metode_lolos": {
+        "pymupdf": 836,
+        "pymupdf+ocr_hybrid": 4
+      },
+      "min_archive_date": "2026-11-15 15:10:54",
+      "max_archive_date": "2026-11-18 17:25:16"
+    },
+    "kebijakan_publik": {
+      "nama_zip": "dokumen_pemerintahan.zip",
+      "source_url": "jdihn.go.id; peraturan.bpk.go.id; mkri.id",
+      "mentah": 4085,
+      "lolos": 3861,
+      "gagal": 224,
+      "total_halaman_lolos": 144669,
+      "total_kata_lolos": 47523475,
+      "rincian_gagal": {
+        "below_min_words": 125,
+        "rusak_terkunci": 26,
+        "ocr_page_limit_exceeded": 66,
+        "duplikat_teks": 3,
+        "empty_or_scanned": 4
+      },
+      "rincian_metode_lolos": {
+        "pymupdf": 2231,
+        "ocr_tesseract": 1400,
+        "pymupdf+ocr_hybrid": 230
+      },
+      "min_archive_date": "2026-11-15 13:05:26",
+      "max_archive_date": "2026-11-18 16:02:08"
+    },
+    "keuangan": {
+      "nama_zip": "Kemenkeu.zip",
+      "source_url": "idx.co.id (VERIFIKASI: cocokkan dengan isi Kemenkeu.zip!)",
+      "mentah": 450,
+      "lolos": 420,
+      "gagal": 30,
+      "total_halaman_lolos": 72089,
+      "total_kata_lolos": 34293086,
+      "rincian_gagal": {
+        "ocr_page_limit_exceeded": 19,
+        "duplikat_file": 7,
+        "duplikat_teks": 2,
+        "below_min_words": 2
+      },
+      "rincian_metode_lolos": {
+        "pymupdf+ocr_hybrid": 283,
+        "pymupdf": 137
+      },
+      "min_archive_date": "2026-11-19 11:40:36",
+      "max_archive_date": "2026-11-19 12:42:22"
+    },
+    "majalah_koran": {
+      "nama_zip": "majalah_koran.zip",
+      "source_url": "mediakom.kemkes.go.id; jendela.kemdikbud.go.id; archive.org",
+      "mentah": 400,
+      "lolos": 369,
+      "gagal": 31,
+      "total_halaman_lolos": 20743,
+      "total_kata_lolos": 5368553,
+      "rincian_gagal": {
+        "duplikat_file": 19,
+        "ocr_page_limit_exceeded": 6,
+        "duplikat_teks": 4,
+        "below_min_words": 2
+      },
+      "rincian_metode_lolos": {
+        "pymupdf+ocr_hybrid": 231,
+        "pymupdf": 138
+      },
+      "min_archive_date": "2026-11-19 09:23:34",
+      "max_archive_date": "2026-11-19 12:39:54"
+    }
+  },
+  "total_pdf_terekstrak": 11316,
+  "total_pdf_gagal_salin": 0,
+  "total_ukuran_pdf_mb": 26261.07,
+  "total_txt_terekstrak": 11316,
+  "total_txt_gagal": 0
+}

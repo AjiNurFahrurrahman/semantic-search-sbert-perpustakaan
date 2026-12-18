@@ -1,0 +1,17 @@
+# SANGAT PENTING: cegah Docker mengirim belasan GB file ZIP/PDF saat `docker compose build`
+data/
+indexes/
+app/
+*.zip
+*.pdf
+*.docx
+*.md
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

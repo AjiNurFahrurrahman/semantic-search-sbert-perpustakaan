@@ -1,0 +1,6 @@
+﻿source,label,mentah,lolos,gagal,persen_lolos,total_halaman_lolos,rata_rata_halaman,median_halaman,total_kata_lolos,rata_rata_kata,median_kata,total_karakter_lolos,dokumen_menggunakan_ocr,total_halaman_ocr
+artikel_ilmiah,Artikel Ilmiah,5828,5826,2,99.97,63795,10.95,10.0,22743133,3903.7,3613.5,164704556,221,2010
+ebook,E-Book,1534,840,694,54.76,3721,4.43,3.0,1260468,1500.6,1263.0,9420191,4,5
+kebijakan_publik,Kebijakan Publik,4085,3861,224,94.52,144669,37.47,8.0,47523475,12308.6,1857.0,289274491,1630,13972
+keuangan,Laporan Keuangan,450,420,30,93.33,72089,171.64,87.5,34293086,81650.2,18126.0,199105788,283,1354
+majalah_koran,Majalah & Koran,400,369,31,92.25,20743,56.21,44.0,5368553,14548.9,11137.0,39192880,231,1001

@@ -1,0 +1,18 @@
+# Pengecualian arsip besar, PDF mentah, dan checkpoint lokal
+data/raw_zips/
+data/pdfs_valid/
+data/docs_extracted/
+data/processed/
+data/evidence/_checkpoint/
+indexes/
+
+# Cache Python & virtual environment
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# File sistem
+.DS_Store
+Thumbs.db

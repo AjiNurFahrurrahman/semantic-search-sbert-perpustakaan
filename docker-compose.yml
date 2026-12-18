@@ -1,0 +1,64 @@
+# Konfigurasi Docker Compose untuk Tahap Bab III (ekstraksi paralel & visualisasi).
+# Letakkan sejajar dengan folder `data/` dan `scripts/` di root `semantic-search-skripsi/`.
+# Tahap Bab IV nanti tinggal menambahkan service `mongodb` dan `app` (FastAPI) di file ini.
+
+services:
+  extract:
+    build: .
+    image: semantic-search-audit:py311
+    container_name: skripsi_extract_audit
+    working_dir: /app
+    cpus: "6.0"
+
+    # PENTING untuk multiprocessing: /dev/shm bawaan Docker hanya 64MB dan bisa
+    # membuat ProcessPoolExecutor error saat memproses ribuan PDF.
+    shm_size: "2gb"
+
+    # Menangani proses anak (Tesseract) agar tidak menjadi zombie process
+    init: true
+
+    # Mengirim SIGINT saat `docker compose stop` agar blok `except KeyboardInterrupt`
+    # di skrip Python sempat menyimpan (flush) checkpoint dengan aman.
+    stop_signal: SIGINT
+    stop_grace_period: 60s
+
+    # Jangan mengulang otomatis setelah ekstraksi selesai
+    restart: "no"
+
+    environment:
+      OMP_THREAD_LIMIT: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+      MPLCONFIGDIR: /tmp/matplotlib
+
+    volumes:
+      # Data input ZIP & seluruh hasil (evidence, pdfs_valid, docs_extracted, processed) tersimpan di host
+      - ./data:/app/data
+      # Read-only mount agar edit konfigurasi di scripts/ (mis. ZIP_CONFIG) langsung aktif tanpa rebuild
+      - ./scripts:/app/scripts:ro
+
+    # Catatan khusus pengguna Linux native: jika ingin file output bukan milik root,
+    # aktifkan baris di bawah (tidak perlu untuk Docker Desktop di Windows/macOS):
+    # user: "1000:1000"
+
+    command: ["python", "scripts/02_extract_and_audit_parallel.py"]
+
+  visualize:
+    build: .
+    image: semantic-search-audit:py311
+    container_name: skripsi_visualize_audit
+    profiles: ["viz"]
+    working_dir: /app
+    init: true
+    restart: "no"
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+      MPLCONFIGDIR: /tmp/matplotlib
+
+    volumes:
+      - ./data:/app/data
+      - ./scripts:/app/scripts:ro
+
+    command: ["python", "scripts/02b_visualize_corpus_audit.py"]
