@@ -144,7 +144,3 @@ python scripts/02b_visualize_corpus_audit.py
 ```
 
 ---
-
-## Lisensi
-
-Kode sumber, konfigurasi Docker, dan dokumentasi di repositori ini dilisensikan di bawah **MIT License**. Lisensi ini **tidak** berlaku untuk berkas PDF maupun teks konten asli milik masing-masing penerbit/portal sumber.
